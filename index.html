@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0f18">
+<meta name="description" content="黒・紺・朱・金で描く花札。AIと気軽に遊べる、通信不要の一人用こいこい。">
+<title>花あわせ — こいこい・黒と金の十二か月</title>
+<style>:root{color-scheme:dark;--bg:#0a0f18;--ink:#eee6d4;--muted:#a1aec0;--red:#a73532;--gold:#d8b676;--line:#c4a3632c;--serif:"Yu Mincho","Hiragino Mincho ProN",serif;--sans:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 55% 0,#1b283a 0,transparent 60%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;min-height:100vh}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #f3dca8;outline-offset:4px}button img{pointer-events:none}a{color:var(--gold)}[hidden]{display:none!important}h1,h2,h3,p{margin-top:0}h2{font-size:14px;font-weight:500}button{transition:background .15s,transform .15s,border-color .15s}.topbar{max-width:1440px;margin:auto;padding:19px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;font-family:var(--serif);font-size:21px;letter-spacing:.12em;color:var(--ink);text-decoration:none;line-height:1.3}.brand small{display:block;font-family:var(--sans);color:var(--gold);font-size:8px;letter-spacing:.24em;margin-top:5px}.brandmark{width:35px;height:45px;border:1px solid #c98561;border-radius:3px;background:#962f2c;color:#f5d3a0;display:grid;place-items:center;font-size:25px;box-shadow:inset 0 0 0 3px #962f2c,inset 0 0 0 4px #dba77366}.toolbar{display:flex;gap:8px}.quiet{border:1px solid #c4a36340;border-radius:4px;background:#0b121b55;color:#d3c5a9;padding:8px 13px;font-size:11px;white-space:nowrap}.quiet:hover{background:#c4a36314;border-color:#c4a36388}.primary,.secondary{padding:11px 18px;border-radius:4px;font-size:12px;line-height:1.6}.primary{background:#9d3430;border:1px solid #ce795f77;color:#fff2d9}.primary:hover{background:#b0443e}.secondary{background:#111c2b;border:1px solid #b7975b70;color:var(--ink)}.secondary:hover{background:#253247}.secondary:disabled{opacity:.4}.wide{width:100%;margin-top:12px}.text-button{color:var(--gold);font-size:11px;padding:4px 1px;border:0;background:transparent}.text-button:hover{color:#ffe5af}.text-button:disabled{opacity:.35}.muted{color:var(--muted);font-size:11px}.noscript{color:#ffcba5;border:1px solid var(--gold);padding:20px}
+main{max-width:1440px;padding:25px 36px 24px;margin:auto}.intro{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.eyebrow{font-size:9px;letter-spacing:.2em;color:var(--gold);margin:0 0 5px}.intro h1{font-family:var(--serif);font-weight:500;font-size:29px;letter-spacing:.07em;margin:0 0 5px;line-height:1.5}.intro p:last-child{color:var(--muted);font-size:11px;margin:0}.round-mark{text-align:right;white-space:nowrap}.round-mark>span{font-family:var(--serif);font-size:19px;letter-spacing:.06em}.round-mark>small{font-size:9px;color:var(--muted)}#round-dots{display:flex;justify-content:flex-end;gap:7px;margin:8px 0 5px}#round-dots i{height:3px;width:27px;background:#d2b77e26}#round-dots .active{background:var(--gold)}#round-dots .done{background:#aa4139}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 267px;gap:22px;align-items:start}.table{padding:22px 25px 19px;position:relative;isolation:isolate;border:1px solid #c4a3633f;border-radius:9px;background:radial-gradient(ellipse at 50% 5%,#21354c 0,transparent 75%),#111e2f;box-shadow:0 20px 50px #0004}.table:after{content:"";position:absolute;inset:7px;border:1px solid #d5b67b10;border-radius:4px;pointer-events:none;z-index:-1}.opponent-row{display:flex;align-items:center;gap:17px;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:18px;min-height:67px}.player-title{display:flex;align-items:center;gap:10px;min-width:130px}.avatar{border:1px solid #b4915e70;border-radius:50%;display:grid;place-items:center;width:38px;height:38px;font-family:var(--serif);font-size:20px;color:var(--gold);background:#0f1a29}.player-title strong{display:block;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.3}.player-title strong small{font-family:var(--sans);font-size:8px;color:var(--gold);margin-left:6px}.player-title div>span{font-size:9px;color:var(--muted)}.opponent-hand{display:flex;justify-content:center;flex:1;gap:5px}.small-back{width:24px;height:35px;border:1px solid #aa8f5d60;border-radius:2px;background:repeating-linear-gradient(45deg,transparent 0 5px,#ad865333 5px 6px),#0b1522;box-shadow:1px 2px 1px #0006}.small-back.used{opacity:.1}.turn-badge{padding:5px 9px;background:#cfb07115;border:1px solid #cfb07140;color:#e4c58e;font-size:10px;white-space:nowrap;border-radius:3px}.turn-badge.ai{border-color:#be676744;color:#dfa8a3;background:#c1625515}.field-heading,.hand-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}.field-heading h2,.hand-heading h2{font-size:12px;letter-spacing:.08em;margin:0}.field-heading h2 small,.hand-heading h2 small{font-size:10px;letter-spacing:0;color:#acb5c4;margin-left:8px}.field-heading>span{font-size:9px;color:var(--muted)}.field-row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:20px;align-items:start}.field{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 9px;min-height:166px;align-content:start}.field .empty{grid-column:1/-1;align-self:center;margin:48px 0}.card{display:block;width:100%;padding:0;border:1px solid #b69a637a;border-radius:4px;background:#0b111b;color:var(--ink);box-shadow:1px 3px 0 #02060baa,0 5px 12px #0004;position:relative;overflow:visible;transition:transform .15s,box-shadow .15s,opacity .15s;user-select:none;text-align:center}.card .art-wrap{display:block;position:relative;border-radius:3px 3px 0 0;overflow:hidden}.card img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:3px 3px 0 0;background:#0b101a}.card .type-badge{position:absolute;left:3px;top:4px;background:#101824eb;color:#e5d3b1;box-shadow:0 1px 5px #0009;border:1px solid #ae956166;padding:1px 5px;border-radius:2px;font-size:8px;line-height:1.6;letter-spacing:.03em}.card.light .type-badge{background:#d9b779;color:#201b13;border-color:#f3d59a}.card.animal .type-badge{color:#c5dfc7;background:#17342aeb;border-color:#718d7277}.card.ribbon .type-badge{color:#ffcec5;background:#792b2bea;border-color:#c9786688}.card.blue .type-badge{color:#c7dafe;background:#284979ea;border-color:#7b97c688}.card .card-caption{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;padding:4px 1px 5px;line-height:1.3;min-height:35px;border-top:1px solid #aa8b5144;background:linear-gradient(90deg,#101824,#1a2536);border-radius:0 0 3px 3px}.card-caption .month-label{font-size:10px;color:#efe7d8;white-space:nowrap}.month-label b{font-family:Georgia,serif;font-weight:400;font-size:12px;color:#e8c786;margin-right:3px}.month-label small{font-size:8px;color:#bca780;margin-right:4px}.card-caption .card-name{font-size:8px;color:#b9c4d3;white-space:nowrap}.card:disabled{opacity:1}.card:not(:disabled):hover{transform:translateY(-5px);box-shadow:0 0 0 1px #d7b678,0 10px 20px #0007}.card.selected{transform:translateY(-7px);box-shadow:0 0 0 2px var(--gold),0 10px 18px #0006}.card.match{box-shadow:0 0 0 2px var(--gold),0 0 20px #e3b66120}.field.selecting .card:disabled{opacity:.4}.card.match:after{content:"合わせる";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);padding:1px 6px;background:var(--gold);color:#141a23;border-radius:10px;font-size:8px;white-space:nowrap;z-index:2}.card.selected:before{content:"選択中";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#141a23;padding:1px 6px;border-radius:10px;font-size:8px;white-space:nowrap;z-index:2}.card.playable:before{content:"";position:absolute;top:-7px;left:50%;height:4px;width:4px;background:#e5c487;border-radius:50%}.card.selected.playable:before{width:auto;height:auto;top:-12px;border-radius:10px}.deck-area{border-left:1px solid var(--line);padding-left:12px;text-align:center}.deck-back{width:55px;height:85px;border:1px solid #a38355;border-radius:4px;background:repeating-linear-gradient(45deg,transparent 0 7px,#b0824638 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,#b0824622 7px 8px),#101a28;box-shadow:3px 3px 0 #142134,4px 4px 0 #ae8b4b77,6px 6px 0 #142134,7px 7px 0 #ae8b4b44;display:grid;place-items:center}.deck-back span{font-family:var(--serif);color:#d0aa6c;writing-mode:vertical-rl;font-size:14px;letter-spacing:.18em;border:1px solid #a9895244;padding:7px 3px;background:#101924}.deck-area p{font-size:9px;white-space:nowrap;color:#adbacb;margin:12px 0 0}.deck-area p b{color:#ecd7b0;font-weight:400}.drawn-card{margin-top:10px;width:58px}.drawn-card>small{display:block;color:var(--gold);font-size:8px;margin-bottom:5px}.drawn-card .card-name{font-size:7px}.drawn-card .month-label{font-size:8px}.drawn-card .month-label small{display:none}.drawn-card .type-badge{padding:0 3px;font-size:7px}.drawn-card .card{animation:reveal .3s ease-out}.turn-guide{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:23px 0;min-height:78px}.step-dot{width:28px;height:28px;display:grid;place-items:center;flex-shrink:0;border:1px solid #bb9b6370;border-radius:50%;color:#e8c584;font-family:Georgia,serif;font-size:15px;background:#c2a15d0a}.guide-copy{flex:1;min-width:0}.guide-copy strong{display:block;font-size:12px;font-weight:500;line-height:1.7}.guide-copy small{display:block;font-size:10px;line-height:1.6;color:#a5b4c8;margin-top:2px}.guide-actions{flex-shrink:0}.guide-actions button{font-size:11px;padding:9px 13px;white-space:nowrap}.hand-heading{margin-bottom:17px}.hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;min-height:160px;align-content:start}.hand-note{font-size:9px;color:#9fadc0;margin:12px 0 0}.last-action{border-top:1px solid var(--line);margin-top:14px;padding-top:10px;font-size:10px;color:#bba989;min-height:27px}.empty{font-size:11px;color:#8593a9}.hand>.empty{grid-column:1/-1;margin:35px 0}.sidebar section{border:1px solid var(--line);border-radius:6px;padding:17px 19px;margin-bottom:14px;background:#101b2a90}.panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}.panel-heading h2{font-family:var(--serif);font-size:16px;font-weight:500;margin:0;letter-spacing:.04em}.panel-heading>span{font-size:9px;color:#baa783}.scores{display:flex;align-items:center;justify-content:space-between}.scores>div{width:43%}.scores>div:last-child{text-align:right}.scores>div>span{font-size:10px;color:var(--muted)}.scores p{margin:0;display:flex;align-items:baseline;gap:6px}.scores>div:last-child p{justify-content:flex-end}.scores strong{font-family:Georgia,serif;font-size:39px;color:#e2c58e;line-height:1.4;font-weight:400;font-variant-numeric:tabular-nums}.scores small{font-size:10px;color:#a8997d}.scores i{font-style:normal;font-family:var(--serif);font-size:11px;color:#758193}.round-history{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;color:#8f9db1;font-size:9px;line-height:1.8}.round-history div{display:flex;justify-content:space-between}.yaku-tags{display:flex;gap:5px;flex-wrap:wrap}.yaku-tags:empty:after{content:"まだ役はありません";color:#8190a6;font-size:10px}.yaku-tag{font-size:10px;color:#e9d0a1;background:#be9b5713;border:1px solid #cfad6936;border-radius:3px;padding:3px 7px}.yaku-tag b{margin-left:6px;font-family:Georgia,serif;font-weight:400;color:#f2d6a0}.koi-state{font-size:10px;color:#e8a094;margin:10px 0 0;padding-top:8px;border-top:1px dashed #b1584e55}.progress-list{margin-top:17px}.progress-item{margin:0 0 12px}.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#bdc5d3}.progress-top span:last-child{font-size:9px;color:#a2aabd}.progress-bar{height:3px;background:#d3b87b18;margin-top:6px;overflow:hidden}.progress-bar i{display:block;height:100%;background:#bc9e67;transition:width .3s}.progress-item small{display:block;font-size:8px;color:#8393a9;margin-top:4px}.all-yaku{margin-top:0;padding-bottom:0;font-size:10px}.rival-panel .muted{font-size:9px;margin:11px 0 0}.aside-note{padding:5px 8px}.aside-note>span{font-family:var(--serif);color:#c9b793;font-size:15px}.aside-note p{color:#8593a9;font-size:10px;line-height:1.9;margin:8px 0 0}.collections{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:25px}.collection-panel{border-top:1px solid var(--line);padding-top:17px}.collection-panel .panel-heading{margin-bottom:10px}.captured{min-height:40px}.captured-group{display:flex;align-items:flex-start;gap:12px;margin-bottom:9px}.captured-label{color:#a59576;min-width:39px;font-size:9px;padding-top:7px}.captured-label b{font-family:Georgia,serif;font-weight:400;margin-left:4px}.captured-cards{display:flex;flex-wrap:wrap;gap:5px}.mini-card{width:37px;border:1px solid #ac8e5666;border-radius:3px;overflow:hidden;background:#0e1826;position:relative;display:block}.mini-card img{display:block;width:100%;height:32px;object-fit:cover;object-position:center 30%}.mini-card>span{display:block;font-size:6px;line-height:1.5;text-align:center;color:#d6c09a;padding:2px 0}.mini-card:hover{outline:1px solid var(--gold)}.log-panel{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-top:20px;color:#9caac0;font-size:10px}.log-panel summary{cursor:pointer;width:max-content}.log-panel ol{max-height:190px;overflow:auto;line-height:2;margin:10px 0 0;padding-left:22px}.log-panel li::marker{color:#a88f64}footer{display:flex;justify-content:space-between;gap:15px;font-size:9px;color:#8391a6;margin-top:19px}footer p{margin:0}footer span{color:#b99a66;letter-spacing:.13em;white-space:nowrap}
+dialog{border:1px solid #c7a56366;background:radial-gradient(ellipse at 50% 0,#23344a 0,transparent 80%),#111c2b;color:var(--ink);border-radius:9px;padding:30px;max-width:470px;max-height:90vh;width:calc(100% - 28px);box-shadow:0 30px 100px #0009;overscroll-behavior:contain}dialog::backdrop{background:#03080eda;backdrop-filter:blur(7px)}dialog h2{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.05em;margin:0 0 18px}dialog h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:27px 0 9px}.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}.dialog-header h2{margin-bottom:0}.dialog-header .quiet{align-self:flex-start}.dialog-lead{font-size:13px;color:#d8c8a7}.help-dialog{max-width:710px}.howto{padding-left:27px;font-size:13px}.howto li{margin-bottom:17px;padding-left:7px}.howto li::marker{font-family:Georgia,serif;color:var(--gold);font-size:18px}.howto b{font-weight:500;font-size:14px}.howto p{font-size:12px;color:#aab7ca;margin:4px 0 0}.rule-warning{padding:16px 18px;background:#ab4a3214;border:1px solid #bf714335;border-radius:4px}.rule-warning strong{color:#e6b889;font-size:13px;font-weight:500}.rule-warning p{font-size:11px;color:#bdad9b;margin:5px 0 0}.rules-table-wrap{overflow-x:auto}.rules-table{width:100%;border-collapse:collapse;font-size:11px}.rules-table th{text-align:left;color:#a39986;font-size:10px;font-weight:400}.rules-table th,.rules-table td{padding:9px 10px;border-bottom:1px solid var(--line)}.rules-table td:first-child{color:#eed7a9;white-space:nowrap}.rules-table td:nth-child(2){color:#afbace}.rules-table td:last-child{color:var(--gold);font-family:Georgia,serif;text-align:right;font-size:15px}.house-rules{font-size:11px;line-height:1.9;color:#b2bed1;padding-left:19px}.house-rules li{padding-left:4px;margin:7px 0}.gallery-dialog{max-width:1050px}.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 22px}.gallery-grid figure{margin:0;min-width:0}.gallery-grid img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;border-radius:5px}.gallery-grid figcaption{padding-top:8px}.gallery-grid figcaption strong{font-family:var(--serif);font-size:19px;font-weight:500}.gallery-grid figcaption>small{font-size:10px;color:var(--gold);margin-right:8px}.gallery-grid figcaption p{font-size:9px;color:#a2b0c6;line-height:1.8;margin:5px 0 0}.decision-dialog,.result-dialog{text-align:center}.decision-dialog h2,.result-dialog h2{font-size:30px;margin:9px 0 18px}.decision-yaku{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:9px 0}.decision-total{margin:15px 0 5px}.decision-total strong{display:block;font-family:Georgia,serif;color:var(--gold);font-size:72px;line-height:1.1;font-weight:400}.decision-total span{display:block;font-size:11px;color:#c9bc9e;margin-top:7px}.decision-options{display:flex;flex-direction:column;gap:9px;margin-top:23px}.decision-options button{padding:13px}.decision-options b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:.1em}.decision-options small{display:block;font-size:10px;opacity:.75;margin-top:3px}.decision-risk{font-size:10px;color:#d4a28d;margin:17px 0 0;line-height:1.9}.result-points{font-family:Georgia,serif;font-size:64px;color:var(--gold);line-height:1.3;margin:10px 0}.result-points small{font-family:var(--sans);font-size:16px;margin-left:7px}.result-totals{font-size:14px;color:#d7c6a4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:19px}.result-totals strong{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0 6px;color:#f4d496}.result-totals span{margin:0 17px;color:#8390a5;font-family:var(--serif);font-size:11px}.match-verdict{font-family:var(--serif);font-size:21px;color:#e6c893;margin:16px 0 0}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}.dialog-actions button{font-size:11px}
+@keyframes reveal{from{opacity:0;transform:rotateY(65deg) translateY(-5px)}to{opacity:1;transform:rotateY(0) translateY(0)}}
+@media(min-width:1500px){.field{min-height:184px}.hand{min-height:184px}}
+@media(max-width:1200px){.topbar{padding:18px 25px}main{padding:24px 25px}.game-layout{grid-template-columns:minmax(0,1fr) 240px;gap:16px}.table{padding:19px}.field-row{gap:13px;grid-template-columns:minmax(0,1fr) 62px}.deck-area{padding-left:8px}.deck-back{width:49px;height:76px}.drawn-card{width:50px}.field,.hand{gap:12px 7px}.card-caption .month-label{font-size:9px}.month-label small{margin-right:2px}.sidebar section{padding:15px}.guide-actions button{padding:8px 10px}.guide-copy strong{font-size:11px}.field{min-height:142px}.hand{min-height:150px}.card .type-badge{padding:0 4px;font-size:7px}.opponent-hand{gap:3px}.small-back{width:20px;height:31px}.turn-badge{font-size:9px}}
+@media(max-width:1000px){.game-layout{grid-template-columns:minmax(0,1fr)}.sidebar{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px}.sidebar section{margin:0}.aside-note{display:none}.progress-list{display:none}.all-yaku{margin-top:12px}.field{min-height:160px}.hand{min-height:160px}.card .type-badge{font-size:8px}.card-caption .month-label{font-size:10px}.score-panel .panel-heading>span{display:none}.sidebar .panel-heading h2{font-size:14px}.scores strong{font-size:31px}.yaku-tags .yaku-tag{font-size:9px}.field-row{grid-template-columns:minmax(0,1fr) 67px}.opponent-row{padding-bottom:15px}.opponent-hand{gap:6px}.small-back{width:25px;height:37px}}
+@media(max-width:600px){.topbar{padding:15px 15px;gap:10px;flex-wrap:wrap}.brand{font-size:18px;gap:9px}.brandmark{width:29px;height:38px;font-size:22px}.brand small{font-size:7px}.toolbar{gap:5px}.toolbar .quiet{font-size:9px;padding:6px 7px}.intro{margin-bottom:18px;gap:10px}.intro h1{font-size:21px;letter-spacing:.02em}.intro p:last-child{font-size:10px}.intro p:last-child span{display:none}.eyebrow{font-size:8px;letter-spacing:.1em}.round-mark>span{font-size:14px}.round-mark>small{font-size:8px}#round-dots{gap:4px;margin:5px 0}#round-dots i{width:18px}main{padding:21px 13px}.game-layout{gap:17px}.table{padding:16px 13px 12px;border-radius:6px}.opponent-row{gap:10px;padding-bottom:12px;margin-bottom:15px;flex-wrap:wrap;min-height:0}.player-title{min-width:103px;gap:7px}.avatar{width:31px;height:31px;font-size:16px}.player-title strong{font-size:14px}.player-title div>span{font-size:8px}.opponent-hand{gap:2px}.small-back{width:12px;height:23px}.turn-badge{font-size:8px;padding:4px 6px}.field-heading{gap:4px;margin-bottom:13px}.field-heading h2{font-size:11px}.field-heading>span{font-size:8px}.field-row{grid-template-columns:minmax(0,1fr) 45px;gap:9px}.field{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 7px;min-height:0}.deck-area{padding-left:5px}.deck-back{width:34px;height:56px}.deck-back span{font-size:10px;padding:3px 1px}.deck-area p{font-size:8px}.drawn-card{width:38px}.drawn-card .card-caption .month-label{font-size:7px}.drawn-card .month-label b{font-size:8px}.drawn-card .card-name{font-size:6px}.drawn-card .type-badge{font-size:6px;padding:0 2px}.drawn-card .card-caption{min-height:29px}.turn-guide{margin:20px 0 19px;gap:9px;padding:12px 0;flex-wrap:wrap;min-height:76px}.step-dot{width:25px;height:25px;font-size:14px}.guide-copy{flex-basis:calc(100% - 36px)}.guide-copy strong{font-size:11px}.guide-copy small{font-size:9px}.guide-actions{margin-left:34px}.guide-actions:has(button:not([hidden])){margin-top:1px}.guide-actions button{font-size:11px;padding:9px 13px}.hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px;min-height:0}.hand-heading{margin-bottom:17px}.hand-heading h2{font-size:11px}.card-caption .month-label{font-size:10px}.card .type-badge{font-size:7px;left:2px;top:3px;padding:0 4px}.card-caption .card-name{font-size:8px}.card .card-caption{min-height:35px}.card.selected{transform:translateY(-5px)}.hand-note{font-size:8px;margin-top:10px}.last-action{font-size:9px}.sidebar{grid-template-columns:1fr 1fr;gap:10px}.sidebar section{padding:13px}.score-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:0 15px;align-items:center}.score-panel .panel-heading{margin:0}.score-panel .panel-heading h2{font-size:16px}.score-panel .scores{grid-column:2;grid-row:1/3}.score-panel .round-history{border:0;margin:4px 0 0;padding:0;font-size:8px}.scores strong{font-size:32px}.scores>div>span{font-size:9px}.scores small{font-size:9px}.panel-heading h2{font-size:15px}.sidebar .panel-heading h2{font-size:13px}.yaku-tags:empty:after{font-size:9px}.koi-state{font-size:9px}.rival-panel .muted{font-size:8px}.collections{grid-template-columns:1fr;gap:15px;margin-top:20px}.captured-group{gap:8px}.mini-card{width:34px}.captured-cards{gap:4px}.collection-panel{padding-top:14px}footer{display:block;font-size:8px}footer span{display:block;margin-top:8px}dialog{padding:23px 19px;max-height:92vh}dialog h2{font-size:23px}.dialog-header{gap:9px}.dialog-header .quiet{font-size:10px;padding:5px 8px}.dialog-header h2{font-size:22px}.howto{padding-left:22px}.howto p{font-size:11px}.rules-table{font-size:10px}.rules-table th,.rules-table td{padding:8px 5px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px}.gallery-grid figcaption p{font-size:8px}.decision-dialog h2,.result-dialog h2{font-size:27px}.decision-total strong{font-size:63px}.decision-options button{padding:10px}.dialog-actions{gap:7px}.dialog-actions button{padding:10px;font-size:10px}}
+@media(max-width:375px){.toolbar{width:100%;justify-content:flex-end}.intro h1{font-size:18px}.card-caption .month-label{font-size:8px}.month-label small{font-size:7px;margin-right:1px}.month-label b{font-size:10px;margin-right:2px}.card-caption .card-name{font-size:7px}.field-row{grid-template-columns:minmax(0,1fr) 40px;gap:7px}.turn-badge{font-size:7px}}
+/* The atlas shows the real four cards for each month rather than one shared image. */
+.gallery-dialog{max-width:1100px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.month-gallery{min-width:0}.month-gallery h3{margin:0 0 12px;font-size:21px;display:flex;align-items:baseline;gap:12px}.month-gallery h3 small{font-family:var(--sans);font-size:10px;letter-spacing:.13em;color:var(--gold)}.month-gallery-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.gallery-card-art{position:relative}.gallery-type{position:absolute;top:6px;left:5px;border:1px solid #b89b6466;border-radius:2px;background:#101824ed;padding:1px 5px;font-size:8px;color:#d7c6a5}.gallery-card.light .gallery-type{background:#d9b779;color:#201b13}.gallery-card.animal .gallery-type{background:#17342af0;color:#c5dfc7}.gallery-card.ribbon .gallery-type{background:#792b2bf0;color:#ffcec5}.gallery-card.blue .gallery-type{background:#284979f0;color:#c7dafe}.gallery-grid .gallery-card figcaption{text-align:center;padding-top:6px}.gallery-grid .gallery-card figcaption strong{display:block;font-family:var(--sans);font-size:11px;font-weight:500}.gallery-grid .gallery-card figcaption>small{display:block;font-size:9px;color:#a7b4c8;margin:0}.mini-card img{height:auto;aspect-ratio:2/3;object-fit:contain}.mini-card{width:44px}.mini-card>span{font-size:7px}.captured-cards{gap:6px}.mini-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:700px){.gallery-grid{grid-template-columns:1fr;gap:25px}.month-gallery-cards{gap:8px}.gallery-type{font-size:7px;left:3px;top:4px;padding:0 3px}.gallery-grid .gallery-card figcaption strong{font-size:10px}.gallery-grid .gallery-card figcaption>small{font-size:8px}.month-gallery h3{font-size:19px}.mini-card{width:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="花あわせ ページ先頭"><span class="brandmark" aria-hidden="true">花</span><span>花あわせ<small>KUROGANE · KOI KOI</small></span></a>
+  <nav class="toolbar" aria-label="ゲームのメニュー"><button id="gallery-button" class="quiet">札の図鑑</button><button id="help-button" class="quiet">遊び方・役</button><button id="reset-button" class="quiet">↻ はじめから</button></nav>
+</header>
+<main id="top">
+  <section class="intro" aria-labelledby="title"><div><p class="eyebrow">黒と金で綴る、十二の季節。</p><h1 id="title">あと一枚に、想いをかける。</h1><p>一人でじっくり、こいこい。<span> 同じ月を合わせ、役を育てよう。</span></p></div><div class="round-mark"><span id="round-count">第1局 / 全3局</span><div id="round-dots" aria-hidden="true"></div><small>3局の合計点で勝負</small></div></section>
+  <noscript><p class="noscript">遊ぶにはブラウザのJavaScriptを有効にしてください。</p></noscript>
+  <div class="game-layout">
+    <section class="table" aria-label="こいこいのゲーム盤">
+      <div class="opponent-row"><div class="player-title"><span class="avatar" aria-hidden="true">月</span><div><strong>月影 <small>AI</small></strong><span id="opponent-state">相手の手札 8枚</span></div></div><div id="opponent-hand" class="opponent-hand" aria-hidden="true"></div><span id="turn-badge" class="turn-badge">あなたの番</span></div>
+      <div class="field-heading"><h2>場の札 <small id="field-count"></small></h2><span>月の数字が同じ札を合わせます</span></div>
+      <div class="field-row"><div id="field" class="field" aria-label="場の札"></div><aside class="deck-area" aria-label="山札"><div class="deck-back" aria-hidden="true"><span>花札</span></div><p>山札 <b id="deck-count">24</b> 枚</p><div id="drawn-card" class="drawn-card"></div></aside></div>
+      <div class="turn-guide"><span class="step-dot" id="step-dot" aria-hidden="true">1</span><div class="guide-copy" id="guide" role="status" aria-live="polite" aria-atomic="true"></div><div class="guide-actions"><button id="place-button" class="primary" hidden>この札を場に置く</button><button id="draw-button" class="primary" hidden>山札を1枚めくる</button><button id="decision-button" class="primary" hidden>あがり／こいこいを選ぶ</button><button id="result-button" class="primary" hidden>結果を見る</button></div></div>
+      <div class="hand-heading"><h2>あなたの手札 <small id="hand-count">8枚</small></h2><button id="hint-button" class="text-button">✧ ヒント</button></div>
+      <div id="hand" class="hand" aria-label="あなたの手札"></div>
+      <p class="hand-note" id="hand-note">札の上の小さな金色の印は、場に同じ月がある目印。</p>
+      <div class="last-action" id="last-action" aria-label="直前の動き">まずは手札を1枚選んでください。</div>
+    </section>
+    <aside class="sidebar" aria-label="得点と役の進行">
+      <section class="score-panel"><div class="panel-heading"><h2>勝負のゆくえ</h2><span>合計得点</span></div><div class="scores"><div><span>あなた</span><p><strong id="score-you">0</strong><small>文</small></p></div><i>対</i><div><span>月影</span><p><strong id="score-ai">0</strong><small>文</small></p></div></div><div id="round-history" class="round-history">まだ勝負はこれから。</div></section>
+      <section class="yaku-panel"><div class="panel-heading"><h2>あなたの役</h2><span id="current-base">0 文</span></div><div id="you-yaku" class="yaku-tags"></div><p class="koi-state" id="you-koi" hidden>こいこい中 · 次の役・加点を待ちます</p><div id="progress-list" class="progress-list"></div><button class="text-button all-yaku" id="yaku-button">役の一覧を見る ↗</button></section>
+      <section class="rival-panel"><div class="panel-heading"><h2>相手の役</h2><span id="ai-base">0 文</span></div><div id="ai-yaku" class="yaku-tags"></div><p class="koi-state" id="ai-koi" hidden>相手がこいこい中 · あなたのあがりは2倍</p><p id="rival-counts" class="muted"></p></section>
+      <div class="aside-note"><span>一手ずつ、季節を集める。</span><p>役ができたら、あがって得点を確定。<br>もう少し狙うなら「こいこい」。</p></div>
+    </aside>
+  </div>
+  <section class="collections"><div class="collection-panel"><div class="panel-heading"><h2>あなたの取り札</h2><span id="you-captured-count">0枚</span></div><div id="you-captured" class="captured"></div></div><div class="collection-panel"><div class="panel-heading"><h2>相手の取り札</h2><span id="ai-captured-count">0枚</span></div><div id="ai-captured" class="captured"></div></div></section>
+  <details class="log-panel"><summary>この局の記録</summary><ol id="game-log"></ol></details>
+  <footer><p>光・たね・短冊・かすを絵で見分ける、48枚のアート版こいこい。</p><span>OFFLINE · ART EDITION</span></footer>
+</main>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+  <div class="dialog-header"><div><p class="eyebrow">HOW TO PLAY</p><h2 id="help-title">はじめての、こいこい。</h2></div><button class="quiet" data-close="help-dialog">閉じる ×</button></div>
+  <p class="dialog-lead">あなたと月影の2人で、全3局。合計の「文」が多い方の勝ちです。</p>
+  <ol class="howto"><li><b>手札から、1枚。</b><p>下の手札を選び、光った場の札を選びます。同じ月がなければ「この札を場に置く」。同じ月が2枚あるときは1枚を選び、3枚なら全部まとめて取れます。</p></li><li><b>山札から、もう1枚。</b><p>「山札を1枚めくる」を押します。めくった札も、同じ月の場札と合わせます。なければ場に置きます。その後に相手の番。手札の補充はありません。</p></li><li><b>役ができたら、決めどき。</b><p>手札と山札の処理が終わった時点で役を確認します。「あがり」で得点を確定。「こいこい」なら続行し、新しい役か加点ができたときに、また選べます。</p></li></ol>
+  <div class="rule-warning"><strong>こいこいは、少しの勇気。</strong><p>自分がこいこいした後、相手があがると相手の得点が2倍。自分の役が増えないまま手札が尽きると、この版では両者0文です。</p></div>
+  <h3 id="yaku-list-title">役と点数</h3><p class="muted">光の役は最上位だけ。それ以外は重複して加算します。</p>
+  <div class="rules-table-wrap"><table class="rules-table"><thead><tr><th>役</th><th>集める札</th><th>文</th></tr></thead><tbody><tr><td>五光</td><td>光の札すべて5枚</td><td>10</td></tr><tr><td>四光</td><td>柳の雨を除く光4枚</td><td>8</td></tr><tr><td>雨四光</td><td>柳の雨を含む光4枚</td><td>7</td></tr><tr><td>三光</td><td>柳の雨を除く光3枚</td><td>5</td></tr><tr><td>猪鹿蝶</td><td>萩の猪・紅葉の鹿・牡丹の蝶</td><td>5</td></tr><tr><td>赤短</td><td>松・梅・桜の「赤短」3枚</td><td>5</td></tr><tr><td>青短</td><td>牡丹・菊・紅葉の「青短」3枚</td><td>5</td></tr><tr><td>花見で一杯</td><td>桜の幕 ＋ 菊の盃</td><td>5</td></tr><tr><td>月見で一杯</td><td>芒の月 ＋ 菊の盃</td><td>5</td></tr><tr><td>たね</td><td>たね5枚。以降1枚ごとに＋1文</td><td>1〜</td></tr><tr><td>短冊</td><td>短冊5枚。以降1枚ごとに＋1文</td><td>1〜</td></tr><tr><td>かす</td><td>かす10枚。以降1枚ごとに＋1文</td><td>1〜</td></tr></tbody></table></div>
+  <h3>このゲームで採用したルール</h3>
+  <ul class="house-rules"><li>毎局、手札8枚ずつ・場8枚・山札24枚。第1局はあなたが先攻。次局は前の勝者、引き分けなら先攻を交代します。</li><li>役の合計が7文以上なら2倍。相手がこいこい中ならさらに2倍（最大4倍）。勝者だけが得点し、負けた側からの減点はありません。</li><li>盃は「たね」と「かす」の両方に数えます。花見・月見はそれだけでもあがれ、雨で無効にはなりません。</li><li>最初の手札に同じ月4枚（手四）、または2枚ずつ4組（くっつき）があれば6文で即あがり。同時成立は先攻を優先。場に同じ月4枚があれば配り直します。</li><li>手札が残っている限り、こいこいは繰り返せます。最後の手で役が増えたらあがりのみ。増えずに終わると、こいこい中でも両者0文です。月札・親権は採用していません。</li></ul>
+  <p class="muted">地域によって役や点数は異なります。基本手順は<a href="https://www.nintendo.com/jp/others/hanafuda_kabufuda/howtoplay/koikoi/index.html" target="_blank" rel="noopener noreferrer">任天堂「こいこい」</a>を参考にし、3局制など本作のルールを上記に明記しています。</p>
+  <p class="muted">Tabで移動、Enter／Spaceで決定、Escで選択解除・案内を閉じます。保存機能はありません。再読み込みすると最初から始まります。通信・登録は不要です。</p>
+  <button class="primary wide" data-close="help-dialog">対局に戻る</button>
+</dialog>
+<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-title"><div class="dialog-header"><div><p class="eyebrow">TWELVE MONTHS · 48 CARDS</p><h2 id="gallery-title">黒と金の十二か月。</h2></div><button class="quiet" data-close="gallery-dialog">閉じる ×</button></div><p class="muted">短冊には赤や青の紙札、たねには鳥・動物・八橋・盃、かすには植物だけを描いています。同じ月の札を4枚並べて見比べられます。同月のかす札のみ同じ絵を使用しています。</p><div id="gallery-grid" class="gallery-grid"></div></dialog>
+<dialog id="decision-dialog" class="decision-dialog" aria-labelledby="decision-title"><p class="eyebrow">A MOMENT TO CHOOSE</p><h2 id="decision-title">花が、揃いました。</h2><div id="decision-yaku" class="decision-yaku"></div><p class="decision-total"><strong id="decision-total">5</strong><span>文であがれます</span></p><p class="muted" id="decision-math"></p><div class="decision-options"><button id="stop-button" class="primary"><b>あがり</b><small>得点を確定して、この局を終える</small></button><button id="koi-button" class="secondary"><b>こいこい</b><small>もう一役を狙って、勝負を続ける</small></button></div><p class="decision-risk" id="decision-risk"></p></dialog>
+<dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title"><p class="eyebrow" id="result-kicker">ROUND RESULT</p><h2 id="result-title">あなたのあがり。</h2><div id="result-roles" class="decision-yaku"></div><div class="result-points" id="result-points"></div><p id="result-detail" class="muted"></p><div id="result-totals" class="result-totals"></div><p id="match-verdict" class="match-verdict"></p><button id="next-button" class="primary wide">次の局へ</button><button id="review-button" class="secondary wide">盤面を振り返る</button></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><p class="eyebrow">NEW MATCH</p><h2 id="reset-title">新しい勝負を始めますか？</h2><p class="muted">3局の合計得点と進行をリセットし、第1局から配り直します。</p><div class="dialog-actions"><button class="secondary" id="cancel-reset" data-close="reset-dialog" autofocus>今の勝負を続ける</button><button class="primary" id="confirm-reset">はじめから</button></div></dialog>
+<script>/* Offline Koi-koi rules. Independent of DOM so a whole match can be tested. */
+const KoiKoi = (() => {
+  'use strict';
+  const months = ['松','梅','桜','藤','菖蒲','牡丹','萩','芒','菊','紅葉','柳','桐'];
+  const artFiles = ['01-pine','02-plum','03-cherry','04-wisteria','05-iris','06-peony','07-clover','08-moon','09-chrysanthemum','10-maple','11-willow','12-paulownia'];
+  const types = {light:'光',animal:'たね',ribbon:'短冊',plain:'かす'};
+  const layouts = [
+    [['light','鶴'],['ribbon','赤短','red'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','鶯'],['ribbon','赤短','red'],['plain','かす・壱'],['plain','かす・弐']],
+    [['light','幕'],['ribbon','赤短','red'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','不如帰'],['ribbon','短冊'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','八橋'],['ribbon','短冊'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','蝶','ino'],['ribbon','青短','blue'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','猪','ino'],['ribbon','短冊'],['plain','かす・壱'],['plain','かす・弐']],
+    [['light','月'],['animal','雁'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','盃','cup'],['ribbon','青短','blue'],['plain','かす・壱'],['plain','かす・弐']],
+    [['animal','鹿','ino'],['ribbon','青短','blue'],['plain','かす・壱'],['plain','かす・弐']],
+    [['light','雨','rain'],['animal','燕'],['ribbon','短冊'],['plain','かす']],
+    [['light','鳳凰'],['plain','かす・壱'],['plain','かす・弐'],['plain','かす・参']]
+  ];
+  const cards = layouts.flatMap((list,month) => list.map(([type,name,tag=''],variant) => Object.freeze({id:month*4+variant,month,variant,type,name,tag})));
+  const get = id => cards[id];
+  const cardName = id => `${get(id).month+1}月 ${months[get(id).month]}・${get(id).name}`;
+  // Each functional card has its own illustration. Only plain cards of the
+  // same month share a botanical illustration, just as their category does.
+  function artPath(id) {
+    const c=get(id),base=artFiles[c.month];
+    if(c.type==='plain')return `assets/cards-v2/${base}-plain.webp`;
+    if(c.type==='ribbon')return `assets/cards-v2/${base}-ribbon.webp`;
+    if(c.month===7&&c.type==='animal')return 'assets/cards-v2/08-moon-geese.webp';
+    if(c.month===10&&c.type==='animal')return 'assets/cards-v2/11-willow-swallow.webp';
+    if(c.month===1&&c.type==='animal')return 'assets/cards-v2/02-plum-warbler.webp';
+    if(c.month===3&&c.type==='animal')return 'assets/cards-v2/04-wisteria-cuckoo.webp';
+    return `assets/cards/${base}.webp`;
+  }
+  function counts(ids) {
+    const result = {light:0,animal:0,ribbon:0,plain:0,red:0,blue:0,ino:0,rain:0};
+    ids.forEach(id => {const c=get(id); result[c.type]++; if(c.tag in result)result[c.tag]++; if(c.tag==='cup')result.plain++;});
+    return result;
+  }
+  function yaku(ids) {
+    const c=counts(ids), set=new Set(ids), out=[];
+    const add=(id,name,points)=>out.push({id,name,points});
+    if(c.light===5)add('goko','五光',10);
+    else if(c.light===4)add(c.rain?'ame':'shiko',c.rain?'雨四光':'四光',c.rain?7:8);
+    else if(c.light===3&&!c.rain)add('sanko','三光',5);
+    if(c.ino===3)add('ino','猪鹿蝶',5);
+    if(c.red===3)add('red','赤短',5);
+    if(c.blue===3)add('blue','青短',5);
+    if(set.has(8)&&set.has(32))add('flower','花見で一杯',5);
+    if(set.has(28)&&set.has(32))add('moon','月見で一杯',5);
+    if(c.animal>=5)add('tane','たね',c.animal-4);
+    if(c.ribbon>=5)add('tan','短冊',c.ribbon-4);
+    if(c.plain>=10)add('kasu','かす',c.plain-9);
+    return out;
+  }
+  const sum=ys=>ys.reduce((n,y)=>n+y.points,0);
+  function opening(ids) {
+    const buckets=Array(12).fill(0); ids.forEach(id=>buckets[get(id).month]++);
+    if(buckets.includes(4))return [{id:'teshi',name:'手四',points:6}];
+    if(buckets.filter(n=>n===2).length===4)return [{id:'kuttsuki',name:'くっつき',points:6}];
+    return [];
+  }
+  function shuffle(ids,rng) {
+    const out=[...ids];
+    for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  }
+  class Game {
+    constructor({rng=Math.random,rounds=3}={}) {this.rng=rng;this.rounds=rounds;this.scores=[0,0];this.round=0;this.dealer=0;this.history=[];this.startRound();}
+    startRound() {
+      if(this.round>=this.rounds)throw new Error('全局が終了しています');
+      this.round++;this.over=false;this.result=null;this.koi=[false,false];this.announced=[{},{}];this.captured=[[],[]];this.drawn=null;this.selected=null;this.turn=this.dealer;this.turns=[0,0];this.log=[];this.last=null;
+      let valid=false;
+      for(let tries=0;tries<1000;tries++){
+        const deal=shuffle(cards.map(c=>c.id),this.rng);
+        this.field=deal.slice(0,8);this.hands=[deal.slice(8,16),deal.slice(16,24)];this.deck=deal.slice(24);
+        if(!Array.from({length:12},(_,m)=>this.field.filter(id=>get(id).month===m).length).includes(4)){valid=true;break;}
+      }
+      if(!valid)throw new Error('札を配り直せませんでした');
+      this.hands.forEach(h=>h.sort((a,b)=>a-b));this.phase='hand';
+      this.note(`第${this.round}局。${this.who(this.dealer)}が先攻です。`);
+      for(const p of [this.dealer,1-this.dealer]){
+        const ys=opening(this.hands[p]);if(ys.length){this.finish(p,'配られた手札で役が成立',ys,true);break;}
+      }
+    }
+    who(p){return p===0?'あなた':'相手';}
+    note(text){this.log.unshift(text);if(this.log.length>40)this.log.pop();}
+    matches(id){return this.field.filter(f=>get(f).month===get(id).month);}
+    select(id){if(this.phase!=='hand'||!this.hands[this.turn].includes(id))return false;this.selected=this.selected===id?null:id;return true;}
+    resolve(id,target){
+      const match=this.matches(id);
+      if(match.length===0){if(target!==null&&target!==undefined)return false;this.field.push(id);this.last={player:this.turn,card:id,taken:[]};this.note(`${this.who(this.turn)}：${cardName(id)}を場に置きました。`);return true;}
+      if(!match.includes(target))return false;
+      const taken=match.length===3?match:[target];
+      this.field=this.field.filter(f=>!taken.includes(f));this.captured[this.turn].push(id,...taken);
+      this.last={player:this.turn,card:id,taken:[...taken]};
+      this.note(`${this.who(this.turn)}：${get(id).month+1}月の札を${taken.length+1}枚獲得（${[id,...taken].map(c=>get(c).name).join('・')}）。`);return true;
+    }
+    play(target=null){
+      if(this.phase!=='hand'||this.selected===null)return false;
+      const id=this.selected;if(!this.resolve(id,target))return false;
+      this.hands[this.turn]=this.hands[this.turn].filter(c=>c!==id);this.selected=null;this.phase='draw';return true;
+    }
+    draw(){
+      if(this.phase!=='draw')return false;
+      if(!this.deck.length){this.endTurn();return true;}
+      this.drawn=this.deck.shift();this.phase='drawMatch';
+      this.note(`${this.who(this.turn)}：山札から${cardName(this.drawn)}。`);return true;
+    }
+    takeDraw(target=null){
+      if(this.phase!=='drawMatch'||!this.resolve(this.drawn,target))return false;
+      this.drawn=null;this.endTurn();return true;
+    }
+    endTurn(){
+      const p=this.turn;this.turns[p]++;
+      const ys=yaku(this.captured[p]);
+      const improved=ys.some(y=>y.points>(this.announced[p][y.id]||0));
+      if(improved){this.phase='decision';return;}
+      this.advance();
+    }
+    canKoi(){return this.phase==='decision'&&this.hands[this.turn].length>0&&this.deck.length>0;}
+    decide(keepPlaying){
+      if(this.phase!=='decision')return false;
+      if(!keepPlaying){this.finish(this.turn,'あがり');return true;}
+      if(!this.canKoi())return false;
+      this.koi[this.turn]=true;this.announced[this.turn]=Object.fromEntries(yaku(this.captured[this.turn]).map(y=>[y.id,y.points]));
+      this.note(`${this.who(this.turn)}が「こいこい」。相手があがると得点が2倍になります。`);
+      this.advance();return true;
+    }
+    advance(){
+      if(this.hands.every(h=>h.length===0)||!this.deck.length){this.finish(null,'役の更新がないまま手札が尽き、引き分け');return;}
+      this.turn=1-this.turn;if(!this.hands[this.turn].length)this.turn=1-this.turn;
+      this.phase='hand';this.selected=null;
+    }
+    payout(p,ys=yaku(this.captured[p]),initial=false){
+      const base=sum(ys), seven=!initial&&base>=7, counter=!initial&&this.koi[1-p];
+      return {base,seven,counter,multiplier:(seven?2:1)*(counter?2:1),points:base*(seven?2:1)*(counter?2:1)};
+    }
+    finish(winner,reason,ys=null,initial=false){
+      if(this.over)return;
+      const roles=winner===null?[]:(ys||yaku(this.captured[winner]));
+      const pay=winner===null?{base:0,seven:false,counter:false,multiplier:1,points:0}:this.payout(winner,roles,initial);
+      if(winner!==null)this.scores[winner]+=pay.points;
+      this.over=true;this.phase='over';this.result={round:this.round,winner,reason,roles,...pay};
+      this.history.push(this.result);this.note(winner===null?'引き分け。どちらも0文です。':`${this.who(winner)}のあがり、${pay.points}文。`);
+      this.dealer=winner===null?1-this.dealer:winner;
+    }
+    nextRound(){if(!this.over||this.round>=this.rounds)return false;this.startRound();return true;}
+  }
+  // Uses only the acting player's hand plus public cards. No deck/opponent-hand peeking.
+  function potential(ids){
+    const c=counts(ids),s=new Set(ids);
+    return sum(yaku(ids))*18+c.light*3.5+c.animal*1.3+c.ribbon*1.2+c.plain*.45+c.red*c.red+c.blue*c.blue+c.ino*c.ino+(s.has(32)?6:0)+(s.has(8)?2:0)+(s.has(28)?2:0);
+  }
+  function chooseMove({hand,field,captured}){
+    let best=null;
+    for(const id of hand){
+      const match=field.filter(f=>get(f).month===get(id).month);
+      const targets=match.length===3?[match[0]]:match.length?match:[null];
+      for(const target of targets){
+        const gained=target===null?[]:[id,...(match.length===3?match:[target])];
+        const value=gained.length?potential([...captured,...gained])-potential(captured):-(potential([...captured,id])-potential(captured))*.6;
+        if(!best||value>best.value)best={id,target,value};
+      }
+    }
+    return best;
+  }
+  function shouldKoi({roles,remaining,opponentCaptured,opponentKoi}){
+    if(remaining<3||sum(roles)>=7||opponentKoi)return false;
+    const c=counts(opponentCaptured);
+    if(c.light>=2||c.animal>=4||c.ribbon>=4||c.plain>=8||c.ino>=2||c.red>=2||c.blue>=2)return false;
+    return sum(roles)<=5;
+  }
+  return {Game,cards,get,months,artFiles,artPath,types,cardName,counts,yaku,sum,opening,chooseMove,shouldKoi};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=KoiKoi;
+</script>
+<script>(() => {
+  'use strict';
+  const K=KoiKoi,$=id=>document.getElementById(id);
+  let game,aiTimer=null,epoch=0,hint='';
+  const typeIcon={light:'✦',animal:'◆',ribbon:'▰',plain:'·'};
+  const image=(id,extra='')=>`<img src="${K.artPath(id)}" width="512" height="768" alt="" draggable="false" decoding="async" ${extra}>`;
+  function card(id,zone){
+    const c=K.get(id),isHand=zone==='hand',isField=zone==='field';
+    const active=game.turn===0&&!game.over;
+    const from=game.phase==='hand'?game.selected:game.phase==='drawMatch'?game.drawn:null;
+    const match=active&&isField&&from!==null&&K.get(from).month===c.month;
+    const selected=isHand&&game.selected===id;
+    const playable=isHand&&game.matches(id).length>0;
+    const enabled=active&&((isHand&&game.phase==='hand')||match);
+    const aria=`${isHand?'手札':isField?'場札':'めくった札'}：${K.cardName(id)}、${K.types[c.type]}${c.tag==='cup'?'（かすにも数える）':''}`;
+    return `<button type="button" class="card ${c.type} ${c.tag}${selected?' selected':''}${match?' match':''}${playable?' playable':''}" data-id="${id}" data-zone="${zone}" aria-label="${aria}" title="${K.cardName(id)} / ${K.types[c.type]}"${isHand?` aria-pressed="${selected}"`:''}${enabled?'':' disabled'}><span class="art-wrap">${image(id)}<span class="type-badge">${typeIcon[c.type]} ${K.types[c.type]}</span></span><span class="card-caption"><span class="month-label"><b>${c.month+1}</b><small>月</small>${K.months[c.month]}</span><span class="card-name">${c.name}</span></span></button>`;
+  }
+  const tags=roles=>roles.map(y=>`<span class="yaku-tag">${y.name}<b>${y.points}文</b></span>`).join('');
+  function guide(n,title,detail){$('step-dot').textContent=n;$('guide').innerHTML=`<strong>${title}</strong><small>${detail}</small>`;}
+  function progress(){
+    const ids=game.captured[0],c=K.counts(ids),set=new Set(ids);
+    const values=[['三光',c.light-c.rain,3,'光3枚 · 雨を除く'],['猪鹿蝶',c.ino,3,'猪・鹿・蝶'],['花見で一杯',Number(set.has(8))+Number(set.has(32)),2,'桜の幕 ＋ 菊の盃'],['たね',c.animal,5,'5枚から1文'],['短冊',c.ribbon,5,'5枚から1文'],['かす',c.plain,10,'10枚から1文 · 盃も数える']];
+    $('progress-list').innerHTML=values.map(([name,n,total,detail])=>`<div class="progress-item"><div class="progress-top"><span>${name}</span><span>${n} / ${total}${n>=total?' ✓':''}</span></div><div class="progress-bar"><i style="width:${Math.min(100,n/total*100)}%"></i></div><small>${detail}</small></div>`).join('');
+  }
+  function collection(p){
+    const ids=game.captured[p];
+    if(!ids.length)return '<p class="empty">取った札が、ここに並びます。</p>';
+    return ['light','animal','ribbon','plain'].map(type=>{
+      const group=ids.filter(id=>K.get(id).type===type).sort((a,b)=>a-b);
+      if(!group.length)return '';
+      return `<div class="captured-group"><span class="captured-label">${K.types[type]}<b>${group.length}</b></span><div class="captured-cards">${group.map(id=>`<span class="mini-card" tabindex="0" role="img" aria-label="${K.cardName(id)}、${K.types[type]}" title="${K.cardName(id)} / ${K.types[type]}">${image(id)}<span>${K.get(id).month+1}月 ${K.get(id).name}</span></span>`).join('')}</div></div>`;
+    }).join('');
+  }
+  function render(){
+    const you=K.yaku(game.captured[0]),ai=K.yaku(game.captured[1]),human=game.turn===0&&!game.over;
+    const from=game.phase==='hand'?game.selected:game.phase==='drawMatch'?game.drawn:null;
+    $('round-count').textContent=`第${game.round}局 / 全${game.rounds}局`;
+    $('round-dots').innerHTML=Array.from({length:game.rounds},(_,i)=>`<i class="${i+1<game.round?'done':i+1===game.round?'active':''}"></i>`).join('');
+    $('score-you').textContent=game.scores[0];$('score-ai').textContent=game.scores[1];
+    $('round-history').innerHTML=game.history.length?game.history.map(r=>`<div><span>第${r.round}局</span><span>${r.winner===null?'引き分け':r.winner===0?'あなた':'月影'} ${r.points}文</span></div>`).join(''):'まだ勝負はこれから。';
+    $('opponent-state').textContent=`相手の手札 ${game.hands[1].length}枚${game.koi[1]?' · こいこい中':''}`;
+    $('opponent-hand').innerHTML=Array.from({length:8},(_,i)=>`<i class="small-back${i>=game.hands[1].length?' used':''}"></i>`).join('');
+    $('turn-badge').textContent=game.over?'この局は終了':game.turn===0?'あなたの番':'月影の番';$('turn-badge').classList.toggle('ai',game.turn===1&&!game.over);
+    $('field-count').textContent=`${game.field.length}枚`;$('hand-count').textContent=`${game.hands[0].length}枚`;$('deck-count').textContent=game.deck.length;
+    $('field').classList.toggle('selecting',human&&from!==null);
+    $('field').innerHTML=game.field.length?[...game.field].sort((a,b)=>a-b).map(id=>card(id,'field')).join(''):'<p class="empty">場に札はありません。手札を1枚、置きましょう。</p>';
+    $('hand').innerHTML=game.hands[0].length?game.hands[0].map(id=>card(id,'hand')).join(''):'<p class="empty">手札をすべて出しました。</p>';
+    $('drawn-card').innerHTML=game.drawn!==null?`<small>${human?'めくった札':'相手の山札'}</small>${card(game.drawn,'drawn')}`:'';
+    $('hint-button').disabled=!human||game.phase!=='hand';
+    $('place-button').hidden=!human||from===null||game.matches(from).length>0;
+    $('draw-button').hidden=!human||game.phase!=='draw';
+    $('decision-button').hidden=!human||game.phase!=='decision';$('result-button').hidden=!game.over;
+    $('current-base').textContent=`${K.sum(you)} 文`;$('ai-base').textContent=`${K.sum(ai)} 文`;
+    $('you-yaku').innerHTML=tags(you);$('ai-yaku').innerHTML=tags(ai);
+    $('you-koi').hidden=!game.koi[0];$('ai-koi').hidden=!game.koi[1];
+    const ac=K.counts(game.captured[1]);$('rival-counts').textContent=`光 ${ac.light} · たね ${ac.animal} · 短冊 ${ac.ribbon} · かす ${ac.plain}`;
+    progress();
+    $('you-captured').innerHTML=collection(0);$('ai-captured').innerHTML=collection(1);
+    $('you-captured-count').textContent=`${game.captured[0].length}枚`;$('ai-captured-count').textContent=`${game.captured[1].length}枚`;
+    $('last-action').textContent=game.log[0]||'';$('game-log').innerHTML=game.log.map(entry=>`<li>${entry}</li>`).join('');
+    $('hand-note').textContent=hint||'金色の小さな印は、場に同じ月がある目印。札名と「光・たね・短冊・かす」に注目。';
+    if(game.over)guide('✓',game.round===game.rounds?'全3局が終了しました。':'この局の勝負がつきました。','「結果を見る」で得点を確認できます。');
+    else if(!human){
+      if(game.phase==='drawMatch')guide('月',`月影が山札から「${K.cardName(game.drawn)}」をめくりました。`,'相手の動きは下の「この局の記録」でも確認できます。');
+      else guide('月',game.phase==='decision'?'月影が、あがるか考えています。':'月影の番です。少しお待ちください。','あなたの手札と山札の中身は、相手には見えません。');
+    } else if(game.phase==='decision')guide('✦','役ができました。あがる？ こいこい？','あがると得点確定。こいこいは次の役・加点を狙います。');
+    else if(game.phase==='draw')guide('2','続いて、山札を1枚めくりましょう。','めくった札も、同じ月の場の札と合わせます。');
+    else if(from!==null){
+      const match=game.matches(from),month=K.get(from).month;
+      if(match.length)guide(game.phase==='drawMatch'?'2':'1',`${month+1}月「${K.months[month]}」の場の札を選んでください。`,match.length===3?'同じ月が3枚あるので、3枚すべてと出した札を獲得します。':match.length===2?'光っている2枚から1枚選べます。役に必要な札を狙いましょう。':'光っている札を選ぶと、2枚を獲得します。');
+      else guide(game.phase==='drawMatch'?'2':'1',`${month+1}月「${K.months[month]}」は、場にありません。`,game.phase==='hand'?'この札を場に置くか、別の手札を選び直せます。':'「この札を場に置く」で相手の番に進みます。');
+    } else guide('1','下の手札から、1枚選んでください。',game.koi[0]?'こいこい中です。新しい役か加点ができれば、またあがれます。':'札の「月」を目印に、同じ月を合わせます。');
+  }
+  function openDialog(id){if(!$(id).open)$(id).showModal();}
+  function closeDialogs(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());}
+  function mathText(pay){return `${pay.base}文${pay.seven?' × 2（7文以上）':''}${pay.counter?' × 2（相手のこいこい）':''} = ${pay.points}文`;}
+  function showDecision(){
+    if(game.over||game.turn!==0||game.phase!=='decision')return;
+    const roles=K.yaku(game.captured[0]),pay=game.payout(0),can=game.canKoi();
+    $('decision-yaku').innerHTML=tags(roles);$('decision-total').textContent=pay.points;$('decision-math').textContent=mathText(pay);
+    $('koi-button').disabled=!can;
+    $('decision-risk').textContent=can?'続行中に相手があがると、相手の得点が2倍。役が増えずに手札が尽きると、どちらも0文です。':'これが最後の手です。「あがり」で得点を確定してください。';
+    openDialog('decision-dialog');$('stop-button').focus();
+  }
+  function showResult(){
+    if(!game.over)return;
+    const r=game.result,final=game.round===game.rounds;
+    $('result-kicker').textContent=final?'FINAL ROUND · 全3局終了':`ROUND ${game.round} · 第${game.round}局の結果`;
+    $('result-title').textContent=r.winner===null?'この局は、引き分け。':r.winner===0?'あなたの、あがり。':'月影の、あがり。';
+    $('result-roles').innerHTML=tags(r.roles);$('result-points').innerHTML=`${r.winner===null?'0':`+${r.points}`}<small>文</small>`;
+    $('result-detail').textContent=`${r.reason}。${r.winner===null?'この局はどちらも得点なし。':mathText(r)}`;
+    $('result-totals').innerHTML=`あなた <strong>${game.scores[0]}</strong><span>対</span>月影 <strong>${game.scores[1]}</strong>`;
+    $('match-verdict').textContent=final?(game.scores[0]>game.scores[1]?'勝負は、あなたの勝ち。':game.scores[0]<game.scores[1]?'勝負は、月影の勝ち。':'全3局、引き分けです。'):'';
+    $('next-button').textContent=final?'もう一度あそぶ':`第${game.round+1}局へ`;
+    openDialog('result-dialog');$('next-button').focus();
+  }
+  function scheduleAI(){
+    clearTimeout(aiTimer);const token=epoch;
+    aiTimer=setTimeout(function attempt(){
+      if(token!==epoch||game.over||game.turn!==1)return;
+      if(document.querySelector('dialog[open]')){aiTimer=setTimeout(attempt,250);return;}
+      aiStep();
+    },850);
+  }
+  function focusStep(){
+    if(game.turn!==0||game.over||document.querySelector('dialog[open]'))return;
+    let target;
+    if(game.phase==='draw')target=$('draw-button');
+    else if(game.phase==='drawMatch')target=$('field').querySelector('.match')||$('place-button');
+    else if(game.phase==='hand')target=$('hand').querySelector('button');
+    target?.focus({preventScroll:true});
+  }
+  function sync(focus=false){
+    render();
+    if(game.over)showResult();
+    else if(game.turn===0&&game.phase==='decision')showDecision();
+    else if(game.turn===1)scheduleAI();
+    else if(focus)focusStep();
+  }
+  function aiStep(){
+    if(game.turn!==1||game.over)return;
+    if(game.phase==='hand'){
+      const move=K.chooseMove({hand:game.hands[1],field:game.field,captured:game.captured[1]});
+      if(move){game.select(move.id);game.play(move.target);}
+    }else if(game.phase==='draw')game.draw();
+    else if(game.phase==='drawMatch'){
+      const move=K.chooseMove({hand:[game.drawn],field:game.field,captured:game.captured[1]});game.takeDraw(move.target);
+    }else if(game.phase==='decision'){
+      const keep=game.canKoi()&&K.shouldKoi({roles:K.yaku(game.captured[1]),remaining:game.hands[1].length,opponentCaptured:game.captured[0],opponentKoi:game.koi[0]});
+      game.decide(keep);
+    }
+    hint='';sync(true);
+  }
+  function newGame(){epoch++;clearTimeout(aiTimer);closeDialogs();game=new K.Game();hint='';sync();}
+  function playField(target){
+    if(game.turn!==0||game.over)return;
+    const ok=game.phase==='hand'?game.play(target):game.phase==='drawMatch'?game.takeDraw(target):false;
+    if(ok){hint='';sync(true);}
+  }
+  $('hand').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||game.turn!==0)return;const id=Number(b.dataset.id);if(game.select(id)){hint='';render();$('hand').querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true});}});
+  $('field').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)playField(Number(b.dataset.id));});
+  $('place-button').addEventListener('click',()=>playField(null));
+  $('draw-button').addEventListener('click',()=>{if(game.turn===0&&game.draw())sync(true);});
+  $('hint-button').addEventListener('click',()=>{
+    if(game.turn!==0||game.phase!=='hand')return;
+    const move=K.chooseMove({hand:game.hands[0],field:game.field,captured:game.captured[0]});if(!move)return;
+    game.selected=move.id;
+    hint=move.target===null?`ヒント：${K.cardName(move.id)}を場に置いてみましょう。役に使う札は手元に残します。`:`ヒント：${K.cardName(move.id)}を選びました。場の「${K.cardName(move.target)}」を合わせるのがおすすめ。`;
+    render();$('hand').querySelector(`[data-id="${move.id}"]`)?.focus({preventScroll:true});
+  });
+  $('help-button').addEventListener('click',()=>openDialog('help-dialog'));
+  $('yaku-button').addEventListener('click',()=>{openDialog('help-dialog');$('yaku-list-title').scrollIntoView({block:'start'});});
+  $('gallery-button').addEventListener('click',()=>openDialog('gallery-dialog'));
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+  $('reset-button').addEventListener('click',()=>openDialog('reset-dialog'));
+  $('confirm-reset').addEventListener('click',newGame);
+  $('decision-button').addEventListener('click',showDecision);
+  $('decision-dialog').addEventListener('cancel',e=>e.preventDefault());
+  $('stop-button').addEventListener('click',()=>{if(game.turn===0&&game.decide(false)){$('decision-dialog').close();sync();}});
+  $('koi-button').addEventListener('click',()=>{if(game.turn===0&&game.decide(true)){$('decision-dialog').close();sync(true);}});
+  $('result-button').addEventListener('click',showResult);
+  $('review-button').addEventListener('click',()=>{$('result-dialog').close();$('result-button').focus({preventScroll:true});});
+  $('next-button').addEventListener('click',()=>{if(!game.over)return;if(game.round===game.rounds)newGame();else{$('result-dialog').close();epoch++;clearTimeout(aiTimer);hint='';game.nextRound();sync(true);}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&game.turn===0&&game.phase==='hand'&&game.selected!==null){const id=game.selected;game.selected=null;hint='';render();$('hand').querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true});}});
+  $('gallery-grid').innerHTML=K.months.map((month,m)=>`<section class="month-gallery" aria-label="${m+1}月 ${month}"><h3><small>${String(m+1).padStart(2,'0')} 月</small>${month}</h3><div class="month-gallery-cards">${K.cards.filter(c=>c.month===m).map(c=>`<figure class="gallery-card ${c.type} ${c.tag}"><div class="gallery-card-art">${image(c.id,'loading="lazy"')}<span class="gallery-type">${typeIcon[c.type]} ${K.types[c.type]}</span></div><figcaption><strong>${c.name}</strong><small>${K.types[c.type]}</small></figcaption></figure>`).join('')}</div></section>`).join('');
+  newGame();
+})();
+</script>
+</body>
+</html>
